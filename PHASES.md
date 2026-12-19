@@ -115,7 +115,7 @@ The argmin. This is the project's novelty claim, so it gets the most care.
 
 ## Phase 6 — The Deliverables ⚠️ MOSTLY COMPLETE
 
-MEMO.md + site/memo.html regenerate from the analysis; PITCH.md carries the deck outline,
+MEMO.md + site/memo.html regenerate from the analysis; the pitch notes carry the deck outline,
 resume bullets and interview answers. Outstanding: Quarto for PDF polish (needs a separate
 binary), and the uplift model + carrier scorecard still owed from Phase 3.
 

@@ -115,7 +115,7 @@ anything they don't need.
 Claude wrote most of this repository. That is not a problem with the project; it is a problem
 with the project *as evidence about you*, which is the only thing an interviewer is buying.
 
-- Read `PITCH.md`, `DECISIONS.md` and every test name until each claim is yours.
+- Read `DECISIONS.md` and every test name until each claim is yours.
 - Be able to explain, without notes: why MKT is bounded by its trace; why re-icing buys time not
   immunity; why the RD bias grew as the bandwidth narrowed; why Platt beat isotonic; why $444k
   matters less than 86% decision stability.
