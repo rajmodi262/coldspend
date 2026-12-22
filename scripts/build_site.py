@@ -420,9 +420,15 @@ individually and the actions still stand.</p>
 finding carries roughly +10% mean bias, with its worst single cohort 59% out, which is why nothing
 above is quoted as a bare point estimate.</p>
 
-<p style="margin-top:2.4rem"><a href="appendix.html" style="display:inline-block;border:1px solid
+<p style="margin-top:2.4rem"><a href="app/" style="display:inline-block;background:{ORANGE};
+ color:#fff;padding:.55rem 1.1rem;border-radius:5px;text-decoration:none;font-weight:600">
+ Run the policy map yourself &rarr;</a>
+ <a href="appendix.html" style="display:inline-block;margin-left:.6rem;border:1px solid
  {GRID};color:{INK};padding:.55rem 1.1rem;border-radius:5px;text-decoration:none;font-weight:600">
  Appendix: the estimator, the constraint, the models &rarr;</a></p>
+<p style="color:{MUTED};font-size:.88rem;margin:.7rem 0 0">The app solves in your browser via
+ Pyodide. First load fetches the Python runtime (~30&nbsp;MB) from a CDN and is slow; everything
+ after it is instant. Nothing is uploaded.</p>
 
 <footer>
 Coldspend · physics-based digital twin of pharmaceutical cold chain ·

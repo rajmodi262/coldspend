@@ -6,7 +6,7 @@ A medicine box can stay between 2 and 8 °C for the whole trip and still age alm
 
 ![Coldspend page with two shipments](docs/images/page.png)
 
-[Open the page](https://rajmodi262.github.io/coldspend/)
+[Open the page](https://rajmodi262.github.io/coldspend/) · [Try the policy map](https://rajmodi262.github.io/coldspend/app/)
 
 Take two 60-hour trips, one at 3.0 °C and one at 7.5 °C. Both follow the rules. The warm one ages 1.787 times faster.
 
@@ -16,11 +16,15 @@ Take two 60-hour trips, one at 3.0 °C and one at 7.5 °C. Both follow the rules
 - Estimates the risk for each shipment.
 - Picks the cheapest useful action: wait, add ice or move it.
 
+![Policy map: the cheapest action for every state](docs/images/app.jpg)
+
+*The interactive policy map. Move the sliders and it solves again inside your browser.*
+
 ## What I would not hide
 
 - **A simple model did just as well.** Gradient boosting did not beat logistic regression.
 - **A textbook fix made things worse.** The recommended setting gave 71% error, and a fixed one gave 10%. The fixed one is used.
-- **The interactive app is broken.** Its charts stay empty, so the page does not link to it.
+- **The app starts slowly.** The first load downloads about 30 MB of Python into your browser. After that it is quick.
 
 ## Run it
 

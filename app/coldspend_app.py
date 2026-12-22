@@ -1,12 +1,8 @@
-"""Coldspend — the interactive decision app. NOT DEPLOYED. See below.
+"""Coldspend — the interactive decision app.
 
-STATUS: kept as source, removed from the deploy pipeline. It renders its sliders
-and its markdown but the three matplotlib cells produce no output and raise no
-error I could surface. Shipping a page that looks finished and is not is worse
-than not shipping it, so the site links to the appendix instead.
-
-Two real bugs were found and fixed on the way here, and they are the reason this
-file is worth keeping rather than deleting:
+Three bugs stood between this file and a working page. All three are recorded
+because the third one is the interesting one, and because the wrong diagnosis of
+it cost more time than the other two combined.
 
   1. A relative wheel URL resolves against the WEB WORKER's location, not the
      page's, so micropip fetched a 404 HTML page and failed with
@@ -15,10 +11,24 @@ file is worth keeping rather than deleting:
      cannot see imports inside an installed package, so scipy was never loaded:
      `ModuleNotFoundError: No module named 'scipy'`. Fixed by installing the
      runtime dependencies explicitly.
+  3. Two cells both defined the name `s` — once as a spine-loop variable in the
+     policy-map cell, once as the ShipmentState below. marimo is a DATAFLOW
+     GRAPH, not a script: a name may be defined in exactly one cell, and a
+     `multiple-defs` violation DISABLES EVERY CELL INVOLVED. In `--mode run` that
+     error goes to the worker's stderr and never reaches the cell UI, so the
+     page renders its markdown and its sliders and simply omits the three cells
+     that do the work — no output, no traceback, nothing on the page to click.
 
-A third cause was ruled out along the way: the CDN is NOT blocked, Pyodide loads
-fine, and Python runs. That was diagnosed from an absent network request instead
-of from the console, and it was wrong. Read the console first.
+Bug 3 was misdiagnosed for a long time as "the matplotlib cells don't render",
+which sent the search towards backends and Pyodide. That framing was wrong on
+its own terms and should have been caught earlier: of the three dead cells only
+ONE draws anything, and the other two are pure `mo.md` and `mo.callout`. The
+common factor was never matplotlib. It was the shared `s`.
+
+The rule that would have found all three in minutes: READ THE CONSOLE FIRST. Bug
+3 announces itself there verbatim — `{"type":"multiple-defs","name":"s"}` — and
+an earlier round of this same debugging had already been caught guessing from an
+absent network request instead of reading the log, and was wrong then too.
 
 Runs as a normal marimo notebook locally, and exports to WebAssembly for
 GitHub Pages, where the whole thing executes in the viewer's browser via
@@ -192,8 +202,13 @@ def _(Action, ACTIONS, cost_t, mo, np, plt, policy_map, tau, value):
     ax.set_xlabel("stability budget already consumed (%)")
     ax.set_ylabel("hours remaining to destination")
     ax.set_title("Cheapest action from every state", loc="left", fontweight="bold")
-    for s in ("top", "right"):
-        ax.spines[s].set_visible(False)
+    # NOT `for s in ...`. marimo is a dataflow graph: a bare loop variable is a
+    # cell-level definition, and the recommendation cell below already defines
+    # `s` as the ShipmentState. Two cells defining one name is a `multiple-defs`
+    # error that DISABLES BOTH CELLS — silently, because in `--mode run` the
+    # error goes to the worker's stderr and never reaches the cell UI.
+    for spine in ("top", "right"):
+        ax.spines[spine].set_visible(False)
     fig.tight_layout()
 
     shares = "  ·  ".join(
