@@ -38,6 +38,19 @@ uv run pytest
 
 89 tests run before each update of the page.
 
+## How it works inside
+
+```mermaid
+flowchart LR
+  W["Weather and airports"] --> P["Box temperature"]
+  P --> A["Ageing used so far"]
+  A --> R["Risk for each shipment"]
+  R --> O["Optimizer"]
+  C["Cost of each action"] --> O
+  O --> D{"Cheapest action"}
+  D --> N["Wait"] & I["Add ice"] & M["Move it"]
+```
+
 ## Limits
 
 - All shipments are simulated. Weather and airports are real, but no real temperature logs were used.
