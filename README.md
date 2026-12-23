@@ -36,7 +36,7 @@ uv pip install -e ".[dev]"
 uv run pytest
 ```
 
-89 tests run before each update of the page.
+112 tests run before each update of the page.
 
 ## How it works inside
 
@@ -53,6 +53,9 @@ flowchart LR
 
 ## Limits
 
+- **The saving is paperwork, not medicine.** In the simulation no 2 to 8 °C product spoils; the worst trip uses 16% of its shelf life. Almost all of the money is avoided breach investigations.
+- **The alarm finding depends on what you count.** Around the usual alarm, adding ice saves little shelf life, but it still prevents many breaches. Much later it is the other way round.
+- **The policy map shows a product that ages very fast** (1.2% of its life per hour). The average simulated trip uses about 0.01% per hour.
 - All shipments are simulated. Weather and airports are real, but no real temperature logs were used.
 - Costs are assumptions.
 - The ageing rate is a standard value, not measured for one medicine. It fits protein medicines poorly.
